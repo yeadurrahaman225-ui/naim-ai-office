@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10172a">
+<title>NAIM AI OFFICE</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at top,#24345b,#10172a 58%,#090e1c);color:#f4f7ff;font-family:system-ui,"Noto Sans Bengali",sans-serif;min-height:100vh}
+header{padding:22px 18px 12px;text-align:center} h1{margin:0;font-size:27px;letter-spacing:1px} header p{color:#aebcdb;margin:7px 0 0;font-size:13px}
+.wrap{max-width:760px;margin:auto;padding:12px 14px 30px}.boss{border:1px solid #d5ad58;background:linear-gradient(135deg,#3d3150,#202b47);border-radius:18px;padding:17px;text-align:center;box-shadow:0 10px 30px #0005;margin-bottom:16px}
+.boss .crown{font-size:28px}.boss h2{margin:5px 0;font-size:19px}.boss small{color:#f0dba9}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.agent{background:#18233b;border:1px solid #334568;border-radius:16px;padding:14px 10px;text-align:center;min-height:126px;transition:.2s}
+.agent.active{border-color:#64e6c0;box-shadow:0 0 0 2px #64e6c033,0 8px 25px #0004}
+.avatar{font-size:32px}.agent b{display:block;margin:5px 0 2px;font-size:15px}.agent small{color:#aebcdb;font-size:12px}
+.controls{display:flex;gap:10px;margin:17px 0}.controls button{flex:1;border:0;border-radius:13px;padding:14px 8px;font-weight:700;font-size:14px;color:#10172a;background:#f0c66e}.controls button.secondary{background:#8edbc9}
+.panel{background:#111b30;border:1px solid #2e4164;border-radius:16px;padding:14px}.panel h3{margin:0 0 9px;font-size:16px}.feed{color:#d5def1;font-size:13px;line-height:1.6;min-height:74px}.note{color:#8293b6;font-size:11px;margin-top:12px;line-height:1.5}
+button:active{transform:scale(.98)}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.agent{min-height:140px}}
+</style>
+</head>
+<body>
+<header><h1>🏢 NAIM AI OFFICE</h1><p>তোমার AI টিমের ভার্চুয়াল অফিস</p></header>
+<main class="wrap">
+<section class="boss"><div class="crown">👑</div><h2>NAIM — BOSS DESK</h2><small>তুমিই এই অফিসের প্রধান</small></section>
+<section class="grid" id="agents">
+ <div class="agent"><div class="avatar">🧑‍💼</div><b>Manager AI</b><small>কাজ ভাগ করে</small></div>
+ <div class="agent"><div class="avatar">🔎</div><b>Research AI</b><small>আইডিয়া ও ট্রেন্ড খোঁজে</small></div>
+ <div class="agent"><div class="avatar">✍️</div><b>Script AI</b><small>বাংলা Shayari লেখে</small></div>
+ <div class="agent"><div class="avatar">🎙️</div><b>Voice AI</b><small>ভয়েসওভার প্রস্তুত করে</small></div>
+ <div class="agent"><div class="avatar">🎬</div><b>Video AI</b><small>ভিডিও পরিকল্পনা করে</small></div>
+ <div class="agent"><div class="avatar">📱</div><b>Social Media AI</b><small>Instagram draft দেখে</small></div>
+</section>
+<div class="controls"><button onclick="meeting()">▶ START MEETING</button><button class="secondary" onclick="talk()">🎤 MICROPHONE</button></div>
+<section class="panel"><h3>💬 Team Discussion</h3><div class="feed" id="feed">Boss, তোমার নির্দেশের অপেক্ষায় আছি। START MEETING চাপলে demo discussion দেখা যাবে।</div></section>
+<p class="note">এটি NAIM AI OFFICE-এর প্রথম UI demo। এখনো আসল AI Agent, লাইভ কথোপকথন, Instagram সংযোগ বা পোস্ট প্রকাশ যুক্ত হয়নি। এগুলো পরের ধাপে নিরাপদভাবে যোগ করতে হবে।</p>
+</main>
+<script>
+const feed=document.getElementById('feed'), cards=[...document.querySelectorAll('.agent')];
+function meeting(){const lines=[['Manager AI','Boss-এর জন্য কাজের পরিকল্পনা তৈরি করছি।'],['Research AI','Emotional Shayari Reel-এর নতুন আইডিয়া খুঁজব।'],['Script AI','বাংলায় ছোট, হৃদয়ছোঁয়া Shayari লিখব।'],['Voice AI','স্ক্রিপ্ট পেলে ভয়েসওভারের ধরন সাজাব।'],['Video AI','Dark cinematic ভিডিওর দৃশ্য পরিকল্পনা করব।'],['Social Media AI','সবকিছু Draft হিসেবে রাখব; প্রকাশের আগে Boss-এর অনুমতি লাগবে।']];let i=0;cards.forEach(c=>c.classList.remove('active'));feed.textContent='Meeting শুরু হয়েছে… ';function next(){if(i>=lines.length){feed.innerHTML+=' <br><b>Manager AI:</b> Boss, পরিকল্পনা তৈরি। তোমার অনুমতির অপেক্ষায়।';return}cards.forEach(c=>c.classList.remove('active'));cards[i].classList.add('active');feed.innerHTML+='<br><b>'+lines[i][0]+':</b> '+lines[i][1];i++;setTimeout(next,850)}next()}
+let recognition=null;
+async function talk(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){
+    feed.textContent='এই browser-এ Voice Recognition সমর্থিত নয়। Android ফোনে Google Chrome-এর সর্বশেষ সংস্করণ ব্যবহার করো।';
+    return;
+  }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    feed.textContent='মাইক্রোফোন Permission পাওয়া যাচ্ছে না। Chrome-এ HTTPS লিংক দিয়ে পেজটি খোলো এবং Microphone অনুমতি দাও।';
+    return;
+  }
+  try{
+    feed.textContent='মাইক্রোফোনের অনুমতি চাওয়া হচ্ছে…';
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    stream.getTracks().forEach(track=>track.stop());
+    recognition=new SR();
+    recognition.lang='bn-IN';
+    recognition.continuous=false;
+    recognition.interimResults=false;
+    recognition.onstart=()=>{feed.textContent='🎤 শুনছি… এখন বাংলায় তোমার নির্দেশ বলো।';};
+    recognition.onresult=e=>{
+      feed.textContent='তোমার নির্দেশ: '+e.results[0][0].transcript;
+    };
+    recognition.onerror=e=>{
+      const messages={
+        'not-allowed':'মাইক্রোফোন Permission বন্ধ আছে। Chrome Site Settings থেকে Microphone → Allow করো।',
+        'service-not-allowed':'Browser-এর Speech Recognition সার্ভিস অনুমতি দিচ্ছে না। Chrome-এ চেষ্টা করো।',
+        'audio-capture':'মাইক্রোফোন পাওয়া যাচ্ছে না। ফোনের Microphone পরীক্ষা করো।',
+        'no-speech':'কোনো কথা শোনা যায়নি। আবার Microphone চাপ দিয়ে বলো।',
+        'network':'Speech Recognition-এর জন্য Internet সংযোগ পরীক্ষা করো।',
+        'aborted':'Voice input বন্ধ করা হয়েছে।'
+      };
+      feed.textContent=messages[e.error]||('Microphone সমস্যা: '+e.error);
+    };
+    recognition.start();
+  }catch(err){
+    if(err.name==='NotAllowedError' || err.name==='PermissionDeniedError'){
+      feed.textContent='মাইক্রোফোন Permission দেওয়া হয়নি। Chrome-এর Site Settings → Microphone → Allow করে আবার চেষ্টা করো।';
+    }else if(err.name==='NotFoundError'){
+      feed.textContent='ফোনে কোনো Microphone পাওয়া যাচ্ছে না।';
+    }else{
+      feed.textContent='মাইক্রোফোন চালু করা যায়নি: '+err.message;
+    }
+  }
+}
+</script>
+</body></html>
